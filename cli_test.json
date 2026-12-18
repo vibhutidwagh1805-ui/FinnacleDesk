@@ -1,0 +1,18 @@
+﻿{
+  "reply": "FinnacleDesk is the employee service desk assistant for FinWorks. I'm here to help you quickly find answers, resolve workplace inquiries, and guide you through internal HR, IT, and administrative processes. How can I assist you today?",
+  "steps": [
+    {
+      "kind": "ai",
+      "title": "Asked Gemini",
+      "seconds": 1.22,
+      "tokens": 92
+    }
+  ],
+  "usage": {
+    "ai_calls": 1,
+    "input_tokens": 44,
+    "output_tokens": 48,
+    "total_tokens": 92,
+    "seconds": 1.22
+  }
+}
