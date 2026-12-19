@@ -1,0 +1,20 @@
+Command: .venv\Scripts\python.exe ask.py "What is the status of my last claim?" --as E017
+Exit code: 1
+============================================================
+STDOUT:
+{
+  "reply": "An error occurred processing your request.",
+  "steps": [
+    {
+      "kind": "check",
+      "title": "CLI error"
+    }
+  ]
+}
+
+============================================================
+STDERR:
+2026-12-19 12:47:46,844 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2026-12-19 12:47:47,593 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-19 12:47:47,595 - finnacle_mcp_server.server - INFO - get_my_expense_claims called by E017
+Error: 'charmap' codec can't encode character '\u20b9' in position 45: character maps to <undefined>

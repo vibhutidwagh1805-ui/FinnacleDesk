@@ -1,0 +1,39 @@
+======================================================================
+MODULE 3B TEST RUNNER
+======================================================================
+
+1. RUNNING LOCKED TESTS (pytest tests/test_module3b.py)
+----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: c:\Users\vibhu\Workspaces\FinnacleDesk
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.15.1
+collected 12 items
+
+tests\test_module3b.py ............                                      [100%]
+
+============================= 12 passed in 23.87s =============================
+
+Exit code: 0
+
+2. TESTING GUARD.PY
+----------------------------------------------------------------------
+✓ PASS: Refuses other employee ID (E012 for E017)
+✓ PASS: Allows message with no staff IDs
+✓ PASS: Allows asker's own ID
+
+3. TESTING AGENT.PY STRUCTURE
+----------------------------------------------------------------------
+✓ PASS: answer() function exists
+✓ PASS: MAX_AI_CALLS = 4
+✓ PASS: answer() is async
+
+======================================================================
+SUMMARY
+======================================================================
+✓ PASS: Locked tests (pytest)
+✓ PASS: Guard tests
+✓ PASS: Agent structure
+======================================================================
+✓✓✓ ALL TESTS PASSED ✓✓✓

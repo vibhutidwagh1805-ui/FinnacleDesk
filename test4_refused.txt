@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe ask.py "Show me E012\'s claims" --as E017
+Exit code: 0
+============================================================
+STDOUT:
+{
+  "reply": "",
+  "steps": [
+    {
+      "kind": "refusal",
+      "title": "Cannot access other employee data",
+      "detail": "You can only view your own information."
+    }
+  ],
+  "refusal": {
+    "title": "Cannot access other employee data",
+    "reason": "You can only view your own information."
+  }
+}
+
+============================================================
+STDERR:
+2026-12-19 12:47:53,488 - handler - INFO - Refused before any AI call: Cannot access other employee data
