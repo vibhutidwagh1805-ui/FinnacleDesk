@@ -52,3 +52,63 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """Empty input model: the tool takes no arguments from the AI model."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    This tool takes NO input. The employee ID comes from the system, not from the AI model.
+
+    Returns: a JSON list of the asker's expense claims, newest first (sorted by expense_date descending).
+    Each claim has these fields:
+    - claim_id: string, e.g. "EXP-0033"
+    - employee_id: string, e.g. "E017"
+    - expense_date: string in YYYY-MM-DD format, e.g. "2026-12-07"
+    - vendor: string, e.g. "The Bay Leaf"
+    - category: string, e.g. "client_entertainment"
+    - amount: integer in rupees, e.g. 4200
+    - status: string, e.g. "pending" or "approved"
+    - decided_by: string, e.g. "AUTO-001" or empty string
+    - submitted_on: string in YYYY-MM-DD format, e.g. "2026-12-08"
+
+    Returns an empty list if the employee has no claims.
+    """
+    import csv
+    from pathlib import Path
+
+    # Step 4: Read the asker from system metadata
+    asker_id = getattr(ctx.request_context.meta, "asker_id", None)
+
+    # Step 5: Validate that asker is present
+    if asker_id is None:
+        raise ValueError("Missing asker in request metadata")
+
+    # Step 6: Log the call
+    logger.info("get_my_expense_claims called by %s", asker_id)
+
+    # Step 7: Read the CSV file
+    csv_path = Path("data/expense_claims.csv")
+    all_claims = []
+    with csv_path.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            all_claims.append(row)
+
+    # Step 8: Filter to only the asker's claims
+    my_claims = [claim for claim in all_claims if claim["employee_id"] == asker_id]
+
+    # Step 9: Convert amount from string to integer
+    for claim in my_claims:
+        claim["amount"] = int(claim["amount"])
+
+    # Step 10: Sort by expense_date descending (newest first)
+    my_claims.sort(key=lambda c: c["expense_date"], reverse=True)
+
+    # Step 11: Return as JSON
+    return json.dumps(my_claims, ensure_ascii=False)
