@@ -1,0 +1,43 @@
+﻿uv : 2026-12-19 15:57:08,871 - google_genai.models - INFO - AFC is enabled with max 
+remote calls: 10.
+At line:1 char:1
++ uv run ask.py --receipt receipts/RC-01.png --as E012 > rahul_upload.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-19 15:5...mote calls: 10.:String 
+   ) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-19 15:57:11,919 - httpx2 - INFO - HTTP Request: POST https://generativelanguag
+e.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-19 15:57:11,940 - receipt_reader - INFO - Receipt read: 1564 tokens
+{
+  "reply": "I read this receipt:\n\n- **Vendor:** CAFE AROMA\n- **Date:** 2026-12-07\n- **Total:** Γé╣1,240\n\nPlease confirm these values. Choose **Yes, file it** to file the claim, or **Cancel**. To correct a value, type it, for example \"total 1240\", \"date 2026-12-07\" or \"vendor Cafe Aroma\".",
+  "steps": [
+    {
+      "kind": "check",
+      "title": "Checked the image type",
+      "detail": "image/png"
+    },
+    {
+      "kind": "ai",
+      "title": "Read the receipt (Gemini)",
+      "seconds": 3.22,
+      "tokens": 1564
+    },
+    {
+      "kind": "check",
+      "title": "Kept your claim waiting for confirmation"
+    }
+  ],
+  "usage": {
+    "ai_calls": 1,
+    "input_tokens": 1372,
+    "output_tokens": 192,
+    "total_tokens": 1564,
+    "seconds": 3.27
+  },
+  "choices": [
+    "Yes, file it",
+    "Cancel"
+  ]
+}

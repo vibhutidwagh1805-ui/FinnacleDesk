@@ -1,0 +1,50 @@
+﻿uv : 2026-12-19 15:56:01,118 - httpx2 - INFO - HTTP Request: GET http://testserver/ 
+"HTTP/1.1 200 OK"
+At line:1 char:1
++ uv run check.py > check_output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-19 15:5...TTP/1.1 200 OK":String 
+   ) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-19 15:56:01,132 - main - INFO - Loaded 10 employees from CSV
+2026-12-19 15:56:01,134 - httpx2 - INFO - HTTP Request: GET 
+http://testserver/api/employees "HTTP/1.1 200 OK"
+2026-12-19 15:56:04,436 - mcp.server.lowlevel.server - INFO - Processing request of 
+type ListToolsRequest
+2026-12-19 15:56:07,941 - main - INFO - Chat request processed for Rohan Gupta
+2026-12-19 15:56:07,943 - httpx2 - INFO - HTTP Request: POST 
+http://testserver/api/chat "HTTP/1.1 200 OK"
+2026-12-19 15:56:08,027 - google_genai.models - INFO - AFC is enabled with max remote 
+calls: 10.
+2026-12-19 15:56:10,480 - httpx2 - INFO - HTTP Request: POST https://generativelanguag
+e.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-19 15:56:10,485 - gemini_client - INFO - Gemini call successful: 19 tokens in 
+2.46s
+2026-12-19 15:56:13,803 - mcp.server.lowlevel.server - INFO - Processing request of 
+type ListToolsRequest
+============================================================
+FinnacleDesk - Setup Verification
+============================================================
+
+PASS: All .env settings have values
+
+PASS: GET / returns the chat page
+
+PASS: GET /api/employees returns staff list
+
+PASS: POST /api/chat returns reply, steps, usage
+
+PASS: Gemini answers test question
+
+PASS: LangSmith tracing is configured
+
+PASS: handle() returns a reply
+
+PASS: Handbook index exists
+
+============================================================
+
+Results: 8/8 checks passed
+
+Γ£ô All checks passed! FinnacleDesk is ready to use.

@@ -64,7 +64,7 @@ def decide(claim: dict) -> dict:
     rules, auto_limit = load_rules()
     student_claim = {"employee_id": claim["employee_id"], "grade": employee_grade(claim["employee_id"]),
                      "vendor": claim["vendor"], "expense_date": claim["expense_date"], "amount": float(claim["amount"])}
-    earlier = claims_store.get_claims_for(claim["employee_id"])
+    earlier = claims_store.get_all_claims()  # System-wide duplicate detection
     result = claim_rules.decide_claim(student_claim, rules, earlier, get_app_now().date())
     checks = list(result["checks"])
 

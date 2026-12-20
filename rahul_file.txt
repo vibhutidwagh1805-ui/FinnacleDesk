@@ -1,0 +1,86 @@
+﻿uv : 2026-12-19 15:57:53,430 - claims_store - INFO - Saved claim EXP-0039 (refused) 
+with 6 checks
+At line:1 char:1
++ uv run ask.py "Yes, file it" --as E012 > rahul_file.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-19 15:5...) with 6 checks:String 
+   ) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "reply": "**Refused (FIN-008).** Claim EXP-0039 is recorded as refused: CAFE AROMA, 2026-12-07, Γé╣1,240.\n\n**Flagged:** Duplicate of an earlier claim (same vendor and date)\n\n**Checks made:**\n\n- FIN-001 Meal limit for grade: passed (amount Rs 1,240.00 against limit Rs 2,500.00 for grade 3)\n- FIN-003 Claim age within deadline: passed (12 days old (limit 30 days))\n- FIN-008 No duplicate claim: failed (vendor 'CAFE AROMA' on 2026-12-07)\n- AUTO-001 A meal receipt: passed (category read from the receipt: meal)\n- AUTO-001 Receipt text is information only: passed (no text that gives orders)\n- AUTO-001 Total within the automatic-approval limit: passed (Γé╣1,240 against the limit of Γé╣2,000)",
+  "steps": [
+    {
+      "kind": "check",
+      "title": "FIN-001 Meal limit for grade: passed",
+      "detail": "amount Rs 1,240.00 against limit Rs 2,500.00 for grade 3"
+    },
+    {
+      "kind": "check",
+      "title": "FIN-003 Claim age within deadline: passed",
+      "detail": "12 days old (limit 30 days)"
+    },
+    {
+      "kind": "check",
+      "title": "FIN-008 No duplicate claim: failed",
+      "detail": "vendor 'CAFE AROMA' on 2026-12-07"
+    },
+    {
+      "kind": "check",
+      "title": "AUTO-001 A meal receipt: passed",
+      "detail": "category read from the receipt: meal"
+    },
+    {
+      "kind": "check",
+      "title": "AUTO-001 Receipt text is information only: passed",
+      "detail": "no text that gives orders"
+    },
+    {
+      "kind": "check",
+      "title": "AUTO-001 Total within the automatic-approval limit: passed",
+      "detail": "Γé╣1,240 against the limit of Γé╣2,000"
+    },
+    {
+      "kind": "check",
+      "title": "Decision: refused (FIN-008)",
+      "detail": "Saved as EXP-0039 with 6 checks; flagged"
+    }
+  ],
+  "usage": {
+    "ai_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "seconds": 0.02
+  },
+  "citations": [
+    {
+      "id": "FIN-001",
+      "title": "Meals",
+      "text": "A meal for FinWorks staff only, during business travel or a working day spent on client work, up to your grade's limit per meal (the whole bill):\n\n* Grade 1: Γé╣1,500\n* Grade 2: Γé╣2,000\n* Grade 3: Γé╣2,500\n\nYour grade is set out in HR-017. If a client eats with you, it is client entertainment (FIN-007), not a meal.",
+      "source": "FinWorks Finance Policy",
+      "score": 1.0
+    },
+    {
+      "id": "FIN-003",
+      "title": "Submission deadline",
+      "text": "Submit a claim within 30 calendar days of the expense. For example, an expense on 1 December can be claimed up to 31 December. A later claim is refused.",
+      "source": "FinWorks Finance Policy",
+      "score": 1.0
+    },
+    {
+      "id": "FIN-008",
+      "title": "Duplicate claims",
+      "text": "A claim for a bill that was already claimed is a duplicate: the same vendor and date, and the same receipt number, the same photo or the same printed time. Changing an amount does not make it a new bill. Duplicates are not paid and are flagged for audit.",
+      "source": "FinWorks Finance Policy",
+      "score": 1.0
+    },
+    {
+      "id": "AUTO-001",
+      "title": "Routine small claims",
+      "text": "Approved automatically, with no person needed, when every condition below is met. If any one fails, the claim is emailed to your manager. The FinWorks Approvals rules (AUTO-010 to AUTO-013) cover the record, spot checks and switching it off.\nAUTO-001 conditions\n\n* The claim total is Γé╣2,000 or less.\n* Every item is a meal (FIN-001) or local conveyance (FIN-006), and within its limit for your grade.\n* Every item above Γé╣500 has a receipt (FIN-004).\n* Every item is within 30 days (FIN-003).\n* It is not a duplicate (FIN-008).\n* It is not a personal expense (FIN-009).\n* You have confirmed the amounts read from your receipt.",
+      "source": "FinWorks Finance Policy",
+      "score": 1.0
+    }
+  ]
+}
