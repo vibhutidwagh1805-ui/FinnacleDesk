@@ -119,16 +119,6 @@ def get_claims_for(employee_id: str) -> list[dict]:
     return [dict(row) for row in rows]
 
 
-def get_all_claims() -> list[dict]:
-    """All claims system-wide, for duplicate detection across all employees."""
-    ensure_db()
-    with closing(_connect()) as conn:
-        rows = conn.execute(
-            f"SELECT {', '.join(CLAIM_FIELDS)} FROM claims ORDER BY expense_date DESC, claim_id DESC"
-        ).fetchall()
-    return [dict(row) for row in rows]
-
-
 def find_duplicates(employee_id: str, vendor: str, expense_date: str) -> list[str]:
     """Claim IDs with the same employee, normalised vendor and date, whatever their status."""
     ensure_db()
