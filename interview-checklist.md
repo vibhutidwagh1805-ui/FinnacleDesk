@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+1.FinnacleDesk is an AI-powered finance help desk built using Python and Gemini. The chat page sends messages to the server, where handler.py handles the request and connects to the AI agent and tools. We use separate modules for handbook search, employee claims, receipt checking and manager approval. This makes the system easier to maintain, test and secure.
+2.We use RAG to search the finance handbook before generating an answer. The system retrieves relevant rules and gives them to Gemini as context. In handbook_search.py, found_rule_ids() checks the rule IDs returned by the search, so the AI cannot show a made-up rule like FIN-099 as a source.
+3.The agent cannot access another employee's private claims or approve claims on its own. In guard.py, we check the employee ID before making any AI call, and the agent in agent.py has a limit of 4 AI calls. Claim decisions are made using Python rules, and claims that need further checking are sent to a manager for approval.
+4.If Gemini is busy or an API request fails, the system retries the request up to 3 times. It uses exponential backoff, meaning the waiting time increases after every failed attempt. If all attempts fail, the system raises an error and shows the user a friendly apology instead of crashing.
+5.The model receives the employee's question and the relevant handbook information or receipt details needed to answer. We use synthetic employee and claim data for this project instead of real company data. API keys are stored securely in the .env file, and the employee ID is taken from the system, not from the user's message.
+6.We use different data structures in different modules. Exponential backoff handles API retries, vectors and cosine similarity help find relevant handbook rules, and sets help check rule IDs and duplicate claims quickly. We also use a LangGraph state graph for the agent, a state machine for claim status, and HMAC signatures to secure manager approval links.
+7.The cost depends on the number of input and output tokens used by Gemini. We track token usage and response time after every AI call, and LangSmith helps us monitor the cost through traces. Module 3b may need 2 or 3 AI calls because the model first decides which tool to use, receives the tool result, and then generates the final answer. Module 6 uses evals to measure task success, hallucination rate, cost and latency.
+8.We developed FinnacleDesk module by module, starting with the Gemini API connection and then adding handbook search, employee claims, the AI agent, receipt verification and manager approval. We used Kiro to help write the code and tested every module using automated tests. Git tags such as module-1, module-2, module-3a, module-3b, module-4, module-5 and module-6 help us track our progress and versions.
